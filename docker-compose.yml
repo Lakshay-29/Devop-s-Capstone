@@ -1,0 +1,14 @@
+services:
+  web:
+    build: .
+    image: campushub:local
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE_URL: sqlite:////data/students.db
+      SECRET_KEY: ${SECRET_KEY:-local-demo-change-me}
+    volumes:
+      - student_data:/data
+    restart: unless-stopped
+volumes:
+  student_data:

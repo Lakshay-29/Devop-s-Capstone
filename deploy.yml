@@ -1,0 +1,12 @@
+- name: Prepare local Kubernetes deployment
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Create project namespace
+      command: kubectl apply -f ../k8s/namespace.yaml
+    - name: Apply blue deployment and service
+      command: kubectl apply -f ../k8s/deployment-blue.yaml
+    - name: Apply service
+      command: kubectl apply -f ../k8s/service.yaml
+    - name: Wait for blue rollout
+      command: kubectl rollout status deployment/campushub-blue -n campushub --timeout=120s

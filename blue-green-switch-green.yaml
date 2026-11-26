@@ -1,0 +1,15 @@
+# Apply this file to switch live traffic from blue to green.
+apiVersion: v1
+kind: Service
+metadata:
+  name: campushub
+  namespace: campushub
+spec:
+  type: NodePort
+  selector:
+    app: campushub
+    slot: green
+  ports:
+  - port: 5000
+    targetPort: 5000
+    nodePort: 30080
